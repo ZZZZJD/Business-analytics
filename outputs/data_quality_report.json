@@ -1,0 +1,80 @@
+{
+  "rows_raw": 354634,
+  "rows_after_dropna_time": 354634,
+  "rows_after_dedup": 347862,
+  "rows_after_duration_filter": 345695,
+  "missing_values": {
+    "raw_missing_by_column": {
+      "Number": 0,
+      "Start date": 0,
+      "Start station number": 0,
+      "Start station": 0,
+      "End date": 0,
+      "End station number": 0,
+      "End station": 0,
+      "Bike number": 0,
+      "Bike model": 0,
+      "Total duration": 0,
+      "Total duration (ms)": 0
+    }
+  },
+  "duplicates": {
+    "dedup_subset": [
+      "Start date",
+      "End date",
+      "Start station",
+      "End station",
+      "Bike model"
+    ],
+    "rows_removed_as_duplicates": 6772
+  },
+  "timestamp_parse": {
+    "start_col": "Start date",
+    "end_col": "End date",
+    "unparseable_start": 0,
+    "unparseable_end": 0
+  },
+  "duration_checks": {
+    "negative_duration": 0,
+    "zero_duration": 1792,
+    "below_min_duration_sec": 1792,
+    "above_max_duration_sec": 375,
+    "min_duration_sec": 60,
+    "max_duration_sec": 21600
+  },
+  "feature_engineering": {
+    "created_features": [
+      "start_hour_ts",
+      "hour",
+      "day_of_week",
+      "is_weekend",
+      "duration_sec"
+    ],
+    "hour_range": [
+      0,
+      23
+    ],
+    "date_range": [
+      "2025-01-15 00:01:00",
+      "2025-02-01 00:00:00"
+    ]
+  },
+  "privacy_minimisation": {
+    "enabled": true,
+    "kept_columns": [
+      "Start date",
+      "End date",
+      "duration_sec",
+      "start_hour_ts",
+      "hour",
+      "day_of_week",
+      "is_weekend"
+    ],
+    "dropped_column_count": 9,
+    "note": "Privacy-by-design: removed non-essential columns from trip-level export to reduce re-identification risk; analysis focuses on aggregated temporal demand."
+  },
+  "notes": [
+    "Dropped 0 rows with missing/unparseable Start/End timestamps.",
+    "Removed 2167 rows outside duration bounds [60s, 21600s]."
+  ]
+}
